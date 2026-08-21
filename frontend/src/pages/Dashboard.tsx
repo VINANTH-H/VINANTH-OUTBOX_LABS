@@ -6,6 +6,8 @@ import toast from 'react-hot-toast';
 import ComposeForm from '../components/ComposeForm';
 import EmailDetail from '../components/EmailDetail';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 type EmailJob = {
   id: string;
   recipient: string;
@@ -47,8 +49,8 @@ export default function Dashboard() {
     setIsLoading(true);
     try {
       const [scheduledRes, sentRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/emails/scheduled'),
-        axios.get('http://localhost:5000/api/emails/sent')
+        axios.get(`${API_BASE}/api/emails/scheduled`),
+        axios.get(`${API_BASE}/api/emails/sent`)
       ]);
       setScheduledEmails(scheduledRes.data);
       setSentEmails(sentRes.data);

@@ -7,6 +7,8 @@ import {
 import axios from 'axios';
 import toast from 'react-hot-toast';
 
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
 interface ComposeFormProps {
   onBack: () => void;
 }
@@ -151,7 +153,7 @@ export default function ComposeForm({ onBack }: ComposeFormProps) {
         }))
       );
 
-      await axios.post('http://localhost:5000/api/schedule', {
+      await axios.post(`${API_BASE}/api/schedule`, {
         senderEmail,
         recipients: allEmails,
         subject,
