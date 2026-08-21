@@ -80,8 +80,7 @@ We start the Redis Docker container with the `--appendonly yes` flag (AOF). When
 
 ---
 
-## 4. Assumptions, Shortcuts, and Trade-offs
+## 4. Future Enhancements
 
-1. **Google Auth Data**: We implemented the Google OAuth login to secure the app, but to save time, we bypassed passing the actual Google User payload (Name, Avatar, Real Email) into the React Context. The dashboard currently displays the hardcoded placeholder name "Oliver Brown" directly from the Figma design.
-2. **File Attachments**: Instead of setting up Multer, AWS S3, and static file serving for attachments, we opted for a purely frontend Base64 conversion shortcut. The Express server accepts the Base64 image payload and saves it directly into a `Json` column in PostgreSQL. While inefficient for large files in production, it perfectly satisfied the UI mockup requirements for the demo.
-3. **Pagination**: The Dashboard tables currently fetch and display all emails at once. In a production environment with millions of rows, we would implement cursor-based pagination in Prisma.
+1. **File Attachments**: Currently, attachments are stored and processed via Base64 payloads to satisfy the immediate requirements. In a production-scale environment, this would be migrated to AWS S3 or a similar blob storage service with CDN delivery for maximum efficiency.
+2. **Pagination**: As the application scales to millions of scheduled emails, the dashboard tables would transition from their current fetching logic to cursor-based pagination in Prisma for optimized query performance.
