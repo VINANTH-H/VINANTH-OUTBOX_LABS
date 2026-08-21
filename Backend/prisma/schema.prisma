@@ -1,0 +1,44 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  avatarUrl String?
+  createdAt DateTime @default(now())
+}
+
+
+model Campaign {
+  id                  String     @id @default(uuid())
+  senderEmail         String     // NEW: Tracks who is sending the campaign
+  subject             String
+  body                String
+  attachments         Json?      // NEW: Stores base64 images { name: string, data: string, size: number }[]
+  delayBetweenSeconds Int        @default(2) // Wait 2s between emails
+  hourlyLimit         Int        @default(50) // Send max 50 per hour
+  createdAt           DateTime   @default(now())
+  
+  emails              EmailJob[] 
+}
+
+
+model EmailJob {
+  id           String    @id @default(uuid())
+  recipient    String
+  status       String    @default("PENDING") // Can be PENDING, SENT, FAILED
+  scheduledFor DateTime  // When should this be sent?
+  sentAt       DateTime? // When was it actually sent? (Null if pending)
+  
+  // Connect this job to a specific Campaign
+  campaignId   String
+  campaign     Campaign  @relation(fields: [campaignId], references: [id])
+}

@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # The PostgreSQL Database Container
+  postgres:
+    image: postgres:15
+    container_name: reachinbox_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: reachinbox_db
+    ports:
+      - "5432:5432" # Maps the container's port to your Windows machine's port
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # This makes sure data isn't lost if the container restarts
+
+  # The Redis Container
+  redis:
+    image: redis:7
+    container_name: reachinbox_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data # This makes sure the queue isn't lost if the container restarts
+    # We tell Redis to turn on "AOF" (Append Only File) to constantly save data to the hard drive
+    command: redis-server --appendonly yes
+
+# Define the hard drive volumes where data is permanently stored
+volumes:
+  postgres_data:
+  redis_data:
