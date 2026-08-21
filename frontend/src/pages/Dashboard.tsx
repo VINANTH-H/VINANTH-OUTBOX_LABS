@@ -18,6 +18,12 @@ type EmailJob = {
     subject: string;
     body: string;
     senderEmail: string;
+    attachments?: {
+      name: string;
+      size: number;
+      data: string;
+      type: string;
+    }[];
   };
 };
 
