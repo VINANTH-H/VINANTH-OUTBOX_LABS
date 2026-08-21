@@ -2,12 +2,16 @@ import { Queue, Worker, Job } from 'bullmq';
 import IORedis from 'ioredis';
 import { sendFakeEmail } from '../services/mail';
 
-// 1. Connect to our Docker Redis instance
-export const redisConnection = new IORedis({
-  host: 'localhost',
-  port: 6379,
-  maxRetriesPerRequest: null,
-});
+// 1. Connect to our Redis instance (Upstash in production, Docker in dev)
+export const redisConnection = process.env.REDIS_URL
+  ? new IORedis(process.env.REDIS_URL, {
+      maxRetriesPerRequest: null,
+    })
+  : new IORedis({
+      host: 'localhost',
+      port: 6379,
+      maxRetriesPerRequest: null,
+    });
 
 // 2. Create the Queue (The "To-Do List")
 // Our Express routes will add emails to this queue.
