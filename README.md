@@ -78,9 +78,4 @@ We start the Redis Docker container with the `--appendonly yes` flag (AOF). When
 - **Compose**: Rich text editor capable of extracting recipient emails from uploaded CSV files, and converting Image attachments to Base64 payloads for the database.
 - **Tables**: Live-updating "Scheduled" and "Sent" tables that fetch real data from the Express API to display PENDING and SENT statuses.
 
----
 
-## 4. Future Enhancements
-
-1. **File Attachments**: Currently, attachments are stored and processed via Base64 payloads to satisfy the immediate requirements. In a production-scale environment, this would be migrated to AWS S3 or a similar blob storage service with CDN delivery for maximum efficiency.
-2. **Pagination**: As the application scales to millions of scheduled emails, the dashboard tables would transition from their current fetching logic to cursor-based pagination in Prisma for optimized query performance.
