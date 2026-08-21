@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -5,6 +6,8 @@ import toast from 'react-hot-toast';
 
 export default function Login() {
   const navigate = useNavigate();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const loginWithGoogle = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
@@ -28,6 +31,27 @@ export default function Login() {
       toast.error('Google Login Failed');
     }
   });
+
+  const handleEmailLogin = () => {
+    if (!email || !password) {
+      toast.error('Please enter both email and password.');
+      return;
+    }
+    
+    // Check against demo credentials
+    if (email === 'admin@outboxlabs.io' && password === 'password123') {
+      localStorage.setItem('isAuthenticated', 'true');
+      localStorage.setItem('userProfile', JSON.stringify({
+        name: 'Oliver Brown',
+        email: 'admin@outboxlabs.io',
+        picture: 'https://api.dicebear.com/7.x/adventurer/svg?seed=Oliver'
+      }));
+      toast.success('Login successful!');
+      navigate('/dashboard');
+    } else {
+      toast.error('Invalid credentials. Use admin@outboxlabs.io and password123');
+    }
+  };
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-[var(--bg-page)]">
@@ -54,7 +78,7 @@ export default function Login() {
           {/* Divider */}
           <div className="flex items-center gap-4">
             <div className="flex-1 h-[1px] bg-[var(--border-color)]"></div>
-            <span className="text-[12px] text-[var(--text-muted)]">or sign up through email</span>
+            <span className="text-[12px] text-[var(--text-muted)]">or login through email</span>
             <div className="flex-1 h-[1px] bg-[var(--border-color)]"></div>
           </div>
 
@@ -62,6 +86,8 @@ export default function Login() {
           <input 
             type="email" 
             placeholder="Email ID" 
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             className="w-full bg-[var(--input-bg)] border border-[var(--border-color)] rounded-md px-4 py-3 text-[14px] text-[var(--text-main)] outline-none focus:border-[var(--primary)]"
           />
 
@@ -69,12 +95,14 @@ export default function Login() {
           <input 
             type="password" 
             placeholder="Password" 
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             className="w-full bg-[var(--input-bg)] border border-[var(--border-color)] rounded-md px-4 py-3 text-[14px] text-[var(--text-main)] outline-none focus:border-[var(--primary)]"
           />
 
           {/* Login Button */}
           <button 
-            onClick={() => navigate('/dashboard')}
+            onClick={handleEmailLogin}
             className="w-full bg-[var(--primary)] text-white py-3 rounded-md font-medium hover:bg-green-700 transition-colors text-[14px]"
           >
             Login
