@@ -48,6 +48,11 @@ npm run dev
 ```
 Open your browser to `http://localhost:5173`. 
 
+### 🔑 Demo Credentials (Email/Password Login)
+The application fully supports real Google OAuth (recommended). However, for ease of demo and testing purposes, we have also enabled a mock email/password login option. You can log in directly using:
+* **Email:** `admin@outboxlabs.io`
+* **Password:** `password123`
+
 ---
 
 ## 2. Architecture Overview
